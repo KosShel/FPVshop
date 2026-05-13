@@ -136,7 +136,9 @@ const clearCart = () => {
                                     <Link :href="route('catalogue')">
                                         <SecondaryButton>Continue Shopping</SecondaryButton>
                                     </Link>
-                                    <PrimaryButton>Checkout</PrimaryButton>
+                                    <Link :href="route('checkout')">
+                                        <PrimaryButton>Checkout</PrimaryButton>
+                                    </Link>
                                 </div>
                             </div>
                         </div>

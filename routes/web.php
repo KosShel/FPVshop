@@ -8,6 +8,7 @@ use App\Actions\Cart\UpdateCartItemQuantityAction;
 use App\Actions\Cart\ClearCartAction;
 use App\Actions\Cart\ShowCartAction;
 use App\Actions\ListProductsAction;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,8 @@ Route::prefix('cart')->name('cart.')->group(function () {
     Route::delete('/remove/{cartItemId}', RemoveFromCartAction::class)->name('remove');
     Route::delete('/clear', ClearCartAction::class)->name('clear');
 });
+
+Route::get('/checkout', [CheckoutController::class, 'show'])->middleware(['auth'])->name('checkout');
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
