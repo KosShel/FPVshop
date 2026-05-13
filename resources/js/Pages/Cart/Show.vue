@@ -38,6 +38,14 @@ const updateQuantity = (itemId, quantity) => {
         preserveState: true,
     });
 };
+
+const clearCart = () => {
+    if (confirm('Are you sure you want to clear your cart?')) {
+        router.delete(route('cart.clear'), {
+            preserveScroll: true,
+        });
+    }
+};
 </script>
 
 <template>
@@ -116,11 +124,20 @@ const updateQuantity = (itemId, quantity) => {
                                 <p>{{ formatPrice(total) }}</p>
                             </div>
                             <p class="mt-0.5 text-sm text-gray-500">Shipping and taxes calculated at checkout.</p>
-                            <div class="mt-6 flex justify-end gap-4">
-                                <Link :href="route('catalogue')">
-                                    <SecondaryButton>Continue Shopping</SecondaryButton>
-                                </Link>
-                                <PrimaryButton>Checkout</PrimaryButton>
+                            <div class="mt-6 flex justify-between gap-4">
+                                <button 
+                                    @click="clearCart"
+                                    type="button"
+                                    class="text-red-600 hover:text-red-500 font-medium text-sm"
+                                >
+                                    Clear Cart
+                                </button>
+                                <div class="flex gap-4">
+                                    <Link :href="route('catalogue')">
+                                        <SecondaryButton>Continue Shopping</SecondaryButton>
+                                    </Link>
+                                    <PrimaryButton>Checkout</PrimaryButton>
+                                </div>
                             </div>
                         </div>
                     </div>
