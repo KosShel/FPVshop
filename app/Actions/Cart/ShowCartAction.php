@@ -19,7 +19,9 @@ class ShowCartAction
         $userId = Auth::id();
         $sessionId = session()->getId();
 
-        $query = Cart::query()->with(['items.product']);
+        $query = Cart::query()->with(['items' => function ($query) {
+            $query->orderBy('created_at', 'asc');
+        }, 'items.product']);
 
         if ($userId) {
             return $query->where('user_id', $userId)->first();

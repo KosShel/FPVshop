@@ -28,6 +28,16 @@ const removeFromCart = (itemId) => {
         });
     }
 };
+
+const updateQuantity = (itemId, quantity) => {
+    if (quantity < 1) return;
+    router.patch(route('cart.update', itemId), {
+        quantity: quantity
+    }, {
+        preserveScroll: true,
+        preserveState: true,
+    });
+};
 </script>
 
 <template>
@@ -62,7 +72,28 @@ const removeFromCart = (itemId) => {
                                             <p class="mt-1 text-sm text-gray-500 line-clamp-1">{{ item.product.description }}</p>
                                         </div>
                                         <div class="flex flex-1 items-end justify-between text-sm">
-                                            <p class="text-gray-500">Qty {{ item.quantity }}</p>
+                                            <div class="flex items-center gap-3">
+                                                <button 
+                                                    @click="updateQuantity(item.id, item.quantity - 1)"
+                                                    :disabled="item.quantity <= 1"
+                                                    class="p-1 rounded-md border border-gray-300 hover:bg-gray-50 disabled:opacity-30 transition-colors"
+                                                    aria-label="Decrease quantity"
+                                                >
+                                                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+                                                    </svg>
+                                                </button>
+                                                <span class="font-medium text-gray-700 min-w-[1rem] text-center">{{ item.quantity }}</span>
+                                                <button 
+                                                    @click="updateQuantity(item.id, item.quantity + 1)"
+                                                    class="p-1 rounded-md border border-gray-300 hover:bg-gray-50 transition-colors"
+                                                    aria-label="Increase quantity"
+                                                >
+                                                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                                    </svg>
+                                                </button>
+                                            </div>
 
                                             <div class="flex">
                                                 <button 
